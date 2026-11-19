@@ -23,7 +23,7 @@ import {
 import { EllipsisVertical, Trash, SquarePen, ExternalLink } from "lucide-react";
 
 export default function ProductActions({
-  slug, // Changed from id to slug
+  slug, 
   isBlog,
 }: {
   slug: string; 
@@ -35,6 +35,8 @@ export default function ProductActions({
   const handleDelete = async () => {
     setLoading(true);
     try {
+      const url = `/api/${isBlog ? `blogs/${slug}` : `course/${slug}`}`;
+      console.log("Deleting URL:", url, { slug, isBlog });
       const res = await fetch(
         `/api/${isBlog ? `blogs/${slug}` : `course/${slug}`}`,
         {
@@ -63,7 +65,7 @@ export default function ProductActions({
         <DropdownMenuItem
           onClick={(e) => {
             e.stopPropagation();
-            // Point to the new course slug route layout
+    
             router.push(`/course/item/${slug}`);
           }}
         >

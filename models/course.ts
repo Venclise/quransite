@@ -25,23 +25,24 @@ const CourseSchema = new Schema({
     }
 }, { timestamps: true });
 
-// Automatically generate a unique slug from the title before saving
+
+
 CourseSchema.pre('save', async function () {
-    // Only generate if the title has changed or if it's a brand new document
+
     if (!this.isModified('title') && this.slug) {
         return;
     }
 
     let baseSlug = slugify(this.title, {
-        lower: true,      // Convert to lowercase
-        strict: true,     // Strip special characters
+        lower: true,     
+        strict: true,    
         remove: /[*+~.()'"!:@]/g,
     });
 
     let uniqueSlug = baseSlug;
     let counter = 1;
 
-    // Handle duplicate slugs (if two courses have the exact same title)
+   
     while (await mongoose.models.Course.findOne({ slug: uniqueSlug, _id: { $ne: this._id } })) {
         uniqueSlug = `${baseSlug}-${counter}`;
         counter++;

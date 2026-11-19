@@ -25,12 +25,11 @@ export default function Card({ data }: { data: ProductData }) {
 
   const isBlog = data.type === "blog" || (!data.price && !data.time);
 
-  // Use data.slug instead of data._id for courses
   const targetHref = isDashboard
     ? "#"
     : isBlog
-    ? `/blog/item/${data._id}` // (You can also change blogs to slug if you add slugs to them later)
-    : `/course/item/${data.slug}`; // <-- Updated to use slug!
+    ? `/blog/item/${data.slug}`
+    : `/course/item/${data.slug}`;
 
   return (
     <div className="h-[20rem] rounded-3xl shadow-md border ">

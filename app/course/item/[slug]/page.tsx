@@ -11,7 +11,6 @@ type Props = {
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.sarooshislamicinstitute.com";
 
-// 1. Dynamic SEO Metadata Generation
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";

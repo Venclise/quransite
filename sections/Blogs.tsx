@@ -8,6 +8,8 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/scrollbar";
 import Card from '@/components/Card';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 type BlogType = {
   _id: number;
@@ -61,8 +63,14 @@ export default function Blog() {
             <Card data={data} />
         
         ))} 
-      </div>
 
+      </div>
+  <Button className="py-6 px-8 mx-auto mt-12  md:w-max w-full  justify-center rounded-full bg-cyan-500 text-white hover:bg-cyan-600 flex items-center gap-2">
+            <Link href="/blog" className="w-full justify-center flex items-center gap-2">
+          
+            Explore all blogs
+          </Link>
+          </Button>
     </div>
   )
 }

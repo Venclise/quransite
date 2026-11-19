@@ -8,18 +8,18 @@ export default async function page(
     {
     params, 
 }: {
-  params: Promise<{ blogid: string }>}
+  params: Promise<{ slug: string }>}
 ) {
-    const {blogid} = await params
+    const {slug} = await params
      const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-    const res = await fetch(`${baseUrl}/api/blogs/${blogid}`)
+    const res = await fetch(`${baseUrl}/api/blogs/${slug}`)
     if(!res.ok) {
       throw new Error("Failed to fetch the Product")
     }
     const data = await res.json()
 
-    const recommendres = await fetch(`${baseUrl}/api/blogs/related?blogid=${blogid}`)
+    const recommendres = await fetch(`${baseUrl}/api/blogs/related?blogid=${data._id}`)
     const recommendData = await recommendres.json()
     
     console.log(recommendData)
