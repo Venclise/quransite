@@ -51,7 +51,7 @@ export default function Hero() {
      
       <div className="flex flex-col items-center lg:items-start w-full max-w-5xl lg:w-[50%] ">
         <BlurText
-          text="Learn Quran Online in the UK"
+          text="Online Quran Classes in the UK"
           delay={200}
           animateBy="words"
           direction="top"

@@ -12,11 +12,11 @@ import FAQ from "@/sections/FAQ";
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.sarooshislamicinstitute.com";
 
-// 1. Static Geo-Targeted Metadata for the United Kingdom
+
 export const metadata: Metadata = {
-  title: "Online Quran Academy UK | 1-on-1 Tajweed Tutors in Britain",
+  title: "Online Quran Classes UK | 1-on-1 Tuition in London",
   description:
-    "Learn Quran online in the UK with certified 1-on-1 Tajweed & Hifz tutors. Flexible schedules around GMT/BST school hours for kids and adults across London, Manchester, Birmingham, and nationwide.",
+"Online Quran classes and 1-on-1 Tajweed tuition in the UK for kids and adults. Flexible GMT/BST schedules across London, Manchester & Birmingham. Free trial.",
   keywords: [
     "Online Quran Academy UK",
     "Learn Quran Online Britain",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "Tajweed Classes Manchester",
     "Hifz Program Online UK",
     "Noorani Qaida Tutors Birmingham",
-    "Islamic Studies for Kids UK",
+    "Islamic Studies for Kids UK",  
   ],
   alternates: {
     canonical: `${siteUrl}/uk`,
@@ -62,29 +62,37 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  // 2. Structured JSON-LD Data for UK Region
-  const ukSchema = {
+
+const ukSchema = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     name: "Saroosh Islamic Institute - UK",
     url: `${siteUrl}/uk`,
     logo: `${siteUrl}/favicon-bg.png`,
     description:
-      "Online Quran academy providing certified Tajweed, Hifz, and Islamic Studies to Muslim families across the United Kingdom.",
-    areaServed: {
-      "@type": "Country",
-      name: "United Kingdom",
-    },
+      "Online Quran classes and 1-on-1 tuition providing certified Tajweed, Hifz, and adult Quran learning across London and the United Kingdom.",
+    areaServed: [
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "City", name: "London" },
+    ],
     knowsLanguage: ["English", "Arabic", "Urdu"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "UK Online Quran Courses",
+      name: "UK Online Quran Classes & Tuition",
       itemListElement: [
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "1-on-1 Online Tajweed & Quran Recitation (UK)",
+            name: "1-on-1 Online Quran & Tajweed Classes (UK)",
+          },
+          priceCurrency: "GBP",
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Online Quran Classes for Adults (UK)",
           },
           priceCurrency: "GBP",
         },
@@ -102,7 +110,7 @@ export default function Page() {
 
   return (
     <>
-      {/* Dynamic Schema Injection */}
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
