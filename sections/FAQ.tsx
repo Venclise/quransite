@@ -18,11 +18,11 @@ type FaqItem = {
 }
 
 export default function FAQ({
-  onCourse,
+  onCourse = false,
   ukfaqs,
 }: {
-  onCourse: boolean
-  ukfaqs: FaqItem[]
+  onCourse?: boolean
+  ukfaqs?: FaqItem[]
 }) {
   const [limit, setLimit] = useState(6)
   const handleLimit = () => {
@@ -31,7 +31,7 @@ export default function FAQ({
 
   const path = usePathname()
   const isUkPage = path === "/uk" || path.startsWith("/uk/")
-  const activeFaqs = isUkPage ? ukfaqs : FAQS
+  const activeFaqs = isUkPage && ukfaqs ? ukfaqs : FAQS
 
   return (
     <div className="h-max w-full lg:p-10 p-5" id="faqs">
