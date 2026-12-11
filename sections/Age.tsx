@@ -9,7 +9,7 @@ import { div } from 'motion/react-client';
 
 export default function Age({ country }: { country: string }) {
   return (
-    <div className="w-full lg:min-h-screen lg:p-20">
+    <div className="w-full lg:min-h-screen lg:p-20 p-5">
         <p className="text-cyan-500 text-lg text-center font-semibold">Every Age.</p>
       <div className="flex flex-col gap-4">
         <BlurText
@@ -24,7 +24,7 @@ export default function Age({ country }: { country: string }) {
           delay={20}
           animateBy="words"
           direction="top"
-          className="text-2xl secondary max-w-md lg:text-sm font-medium justify-center lg:justify-start"
+          className="secondary max-w-md text-sm font-medium justify-center lg:justify-start"
         />
       </div>
 
