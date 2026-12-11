@@ -8,6 +8,7 @@ import How from "@/sections/How";
 import Blogs from "@/sections/Blogs";
 import Free from "@/sections/Free";
 import FAQ from "@/sections/FAQ";
+import Age from "@/sections/Age";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.sarooshislamicinstitute.com";
@@ -114,6 +115,8 @@ export default function Page() {
         <Hero />
         <Stats />
         <Services />
+                <Age country={"UAE"} />
+        
         <Course />
         <How />
         <Blogs />

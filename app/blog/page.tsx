@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Card from "@/components/Card";
+import BlurText from "@/components/BlurText";
 
 export const dynamic = "force-dynamic";
 
@@ -114,9 +115,16 @@ export default async function BlogsPage() {
       <div className="w-full h-max lg:p-20 p-5">
         <header className="lg:p-10 md:p-5 p-2 w-full flex lg:items-center lg:flex-row flex-col justify-between">
           <h1 className="font-semibold lg:text-6xl text-3xl">Blogs.</h1>
-          <p className="text-sm lg:text-2xl font-normal max-w-xs text-muted-foreground">
-            Quran Learning Guides, Tajweed Tips & Islamic Articles
-          </p>
+
+  <BlurText
+          text={`Quran Learning Guides, Tajweed Tips & Islamic Articles`}
+          delay={20}
+          animateBy="words"
+          direction="top"
+          className="  secondary max-w-md text-sm lg:text-2xl font-medium justify-center lg:justify-start"
+        />
+
+          
         </header>
 
         <section

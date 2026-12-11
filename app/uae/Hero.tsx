@@ -3,7 +3,7 @@ import BlurText from "@/components/BlurText";
 import Card from "@/components/Card";
 import Courses from "@/components/Card";
 import { Button } from "@/components/ui/button";
-import { Clock, GraduationCap, Phone, Timer } from "lucide-react";
+import { ChevronRight, Clock, GraduationCap, Phone, Timer } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
@@ -73,10 +73,10 @@ export default function Hero() {
           </Link>
           </Button>
 
-          <Button className="py-6 px-8 rounded-full bg-cyan-500 hover:bg-cyan-600 text-white ">
-            <Link href="/contact" className="w-full flex items-center gap-2">
-            <Phone size={20} />
-           Contact
+        <Button className="py-6 px-8 rounded-full bg-cyan-500 hover:bg-cyan-600 text-white ">
+            <Link href="/courses" className="w-full flex items-center gap-2">
+           
+           Book a free trial <ChevronRight />
             </Link>
           </Button>
         </div>

@@ -4,7 +4,7 @@ import Card from "@/components/Card";
 import Courses from "@/components/Card";
 import { Button } from "@/components/ui/button";
 import { courses } from "@/lib/constants";
-import { Clock, GraduationCap, Phone, Timer } from "lucide-react";
+import { ChevronRight, Clock, GraduationCap, Phone, Timer } from "lucide-react";
 import { div } from "motion/react-client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -66,6 +66,10 @@ export default function Hero() {
           className="text-cyan-500 text-5xl lg:text-7xl font-semibold lg:font-medium mt-2 justify-center lg:justify-start"
         />
 
+
+
+      
+
         <div className="mt-10 flex flex-wrap justify-center lg:justify-start gap-4 w-full sm:w-auto">
 
           <Button className="py-6 px-8 rounded-full bg-gray-100 text-black hover:bg-gray-200 flex items-center gap-2">
@@ -76,9 +80,9 @@ export default function Hero() {
           </Button>
 
           <Button className="py-6 px-8 rounded-full bg-cyan-500 hover:bg-cyan-600 text-white ">
-            <Link href="/contact" className="w-full flex items-center gap-2">
-            <Phone size={20} />
-           Contact
+            <Link href="/courses" className="w-full flex items-center gap-2">
+           
+           Book a free trial <ChevronRight />
             </Link>
           </Button>
         </div>

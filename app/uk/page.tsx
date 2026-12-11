@@ -8,6 +8,8 @@ import How from "@/sections/How";
 import Blogs from "@/sections/Blogs";
 import Free from "@/sections/Free";
 import FAQ from "@/sections/FAQ";
+import Age from "@/sections/Age";
+import { UK_FAQS } from "@/lib/constants";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.sarooshislamicinstitute.com";
@@ -122,11 +124,12 @@ const ukSchema = {
         <Hero />
         <Stats />
         <Services />
+        <Age country={"UK"} />
         <Course />
         <How />
         <Blogs />
         <Free />
-        <FAQ onCourse={false} />
+        <FAQ onCourse={false} ukfaqs={UK_FAQS}/>
       </div>
     </>
   );
